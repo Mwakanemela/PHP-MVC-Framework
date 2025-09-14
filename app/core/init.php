@@ -1,4 +1,12 @@
 <?php
+//An auto load
+//loads class you want you cant find
+spl_autoload_register(function($classname) {
+    //require the file
+    require "../app/models/".ucfirst($classname).".php";
+    //echo $filename = "../app/models/".ucfirst($classname).".php";
+});
+
 
 //Load all files in the core folder
 require_once "config.php";

@@ -4,7 +4,6 @@ Trait Model {
 
     use Database;
 
-    protected $table = "users";
     protected $limit = 10;
     protected $offset = 0;
 
@@ -37,7 +36,7 @@ Trait Model {
         return false;
     }
 
-    public function where($data, $data_not = []) {
+    public function getDataFromDatabaseWhere($data, $data_not = []) {
 
         $keys = array_keys($data);
         $keys_not = array_keys($data_not);
@@ -61,18 +60,11 @@ Trait Model {
         return $this->findAll($query, $data);
     }
   
-    public function insert($data) {
+    public function addDataToDatabase($data) {
         $keys = array_keys($data);
         $query = "INSERT INTO $this->table (".implode(",", $keys).") VALUES (:".implode(",:", $keys).") ";
 
-        $this->insertOne($query, $data);
-        // $db = $this->dabatase_connect();
-        // $stmt = $db->prepare($query);
-        // $success = $stmt->execute($data);
-
-        // echo $success;
-        // return $success;
-        // return false;
+       return $this->addDataToDatabaseAsOne($query, $data);
     }
 
     public function update($id, $data, $id_column = "id") {

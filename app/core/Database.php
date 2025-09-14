@@ -10,10 +10,12 @@ Trait Database {
         return $db_connection;
     }
 
-    public function insertOne($query, $data = []) {
+    public function addDataToDatabaseAsOne($query, $data = []) {
         $db_connection = $this->dabatase_connect();
         $statement = $db_connection->prepare($query);
         $check = $statement->execute($data);
+
+        return $check;
     }
     public function findAll($query, $data = []) {
         $db_connection = $this->dabatase_connect();

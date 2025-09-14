@@ -1,0 +1,1 @@
+# With MVC you don't have to worry about CRUD
