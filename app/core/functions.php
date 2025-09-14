@@ -1,6 +1,6 @@
 <?php
 
-function displayAsArray($array) {
+function display($array) {
         echo "<pre>";
         print_r($array);
         echo "</pre>";

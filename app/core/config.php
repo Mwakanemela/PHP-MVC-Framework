@@ -1,4 +1,15 @@
 <?php
 
-define("ROOT_PATH", "http://localhost/mvc/public")
-define("DATABASE_NAME", "my_db")
+if($_SERVER["SERVER_NAME"] == "localhost") {
+    define("ROOT_PATH", "http://localhost/MVC-Framework/public");
+
+    //Database configuration
+    define("DATABASE_NAME", "php_mvc_framework_db");
+    define("DATABASE_HOST_NAME", "localhost");
+    define("DATABASE_USERNAME", "root");
+    define("DATABASE_PASSWORD", "");
+    //define("DATABASE_DRIVER", ""); //you can set postgres
+
+}else {
+    define("ROOT_PATH", "https://www.yourserver.com");
+}
