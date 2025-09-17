@@ -6,7 +6,15 @@ Trait Model {
 
     protected $limit = 10;
     protected $offset = 0;
+    protected $order_type = "desc";
+    protected $order_column = "id";
 
+    public function getAllDataFromDatabaseTable() {
+
+        $query = "SELECT * FROM $this->table order by $this->order_column $this->order_type LIMIT $this->limit OFFSET $this->offset";
+
+        return $returnValueFromSqlQueryExecutor =  $this->sqlQueryExecutor($query);
+    }
 
     public function first($data, $data_not = []) {
 
@@ -52,22 +60,45 @@ Trait Model {
         
         $query  = trim($query, " && ");
 
-        $query .= " LIMIT $this->limit OFFSET $this->offset";
+        $query .= " order by $this->order_column $this->order_by LIMIT $this->limit OFFSET $this->offset";
 
-        echo $query;
+        // echo $query;
         $data = array_merge($data, $data_not);
 
-        return $this->findAll($query, $data);
+        return $returnValueFromSqlQueryExecutor =  $this->sqlQueryExecutor($query, $data);
+
     }
   
     public function addDataToDatabase($data) {
+
+        //remove unwanted data
+            //manipulatableTableColumns is defined in models class
+        if(!empty($this->manipulatableTableColumns)) {
+            foreach($data as $key => $value) {
+                if(!in_array($key, $this->manipulatableTableColumns)) {
+                    unset($data[$key]);
+                }
+            }
+        }
         $keys = array_keys($data);
+
         $query = "INSERT INTO $this->table (".implode(",", $keys).") VALUES (:".implode(",:", $keys).") ";
 
        return $this->addDataToDatabaseAsOne($query, $data);
     }
 
     public function update($id, $data, $id_column = "id") {
+
+        //remove unwanted data (cleaning data)
+            //manipulatableTableColumns is defined in models class
+        if(!empty($this->manipulatableTableColumns)) {
+            foreach($data as $key => $value) {
+                if(!in_array($key, $this->manipulatableTableColumns)) {
+                    unset($data[$key]);
+                }
+            }
+        }
+
         $keys = array_keys($data);
         $query = "UPDATE $this->table SET ";
 
@@ -80,7 +111,7 @@ Trait Model {
         $query .= " WHERE $id_column = :$id_column";
 
         $data[$id_column] = $id;
-        $this->findAll($query, $data);
+        $this->sqlQueryExecutor($query, $data);
     }
 
     //id_column is for another field you want to use by to delete instead of id
@@ -91,6 +122,6 @@ Trait Model {
     
         // echo $query;
 
-        $this->findAll($query, $data);
+        $this->sqlQueryExecutor($query, $data);
     }
 }

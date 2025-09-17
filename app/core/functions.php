@@ -1,6 +1,6 @@
 <?php
 
-function display($array) {
+function displayArray($array) {
         echo "<pre>";
         print_r($array);
         echo "</pre>";
@@ -19,4 +19,8 @@ function displayMessageFor2Seconds($message) {
                         document.getElementById("temporary-message").style.display = "none";
                 }, 2000);
               </script>';
+}
+
+function escapeBeingHacked($string) {
+        return htmlspecialchars($string);
 }

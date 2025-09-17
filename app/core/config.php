@@ -13,3 +13,11 @@ if($_SERVER["SERVER_NAME"] == "localhost") {
 }else {
     define("ROOT_PATH", "https://www.yourserver.com");
 }
+
+
+define("APP_NAME", "Website Name");
+define("APP_DESCRIPTION", "Website description");
+
+/** true means show errors -> in coding(programmers) mode */
+/** false -> users mode */
+define("DEBUG", true);

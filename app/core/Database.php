@@ -17,7 +17,7 @@ Trait Database {
 
         return $check;
     }
-    public function findAll($query, $data = []) {
+    public function sqlQueryExecutor($query, $data = []) {
         $db_connection = $this->dabatase_connect();
         $statement = $db_connection->prepare($query);
         $check = $statement->execute($data);
@@ -25,7 +25,7 @@ Trait Database {
         // echo $check;
         if($check){
             $result = $statement->fetchAll(PDO::FETCH_OBJ);
-            display($result);
+            //display($result);
             if(is_array($result) && count($result)) {
                 return $result;
             }

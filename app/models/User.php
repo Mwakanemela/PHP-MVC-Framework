@@ -7,8 +7,7 @@ class User {
 
     protected $table = "users";
 
-    protected $allowedColumns = [
-        "name",
-        "age"
+    protected $manipulatableTableColumns = [
+        "name"
     ];
 }
